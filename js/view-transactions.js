@@ -51,6 +51,9 @@ export function renderTransactions() {
   <section class="card filters">
     <div class="filter-grid">
       <label class="wide2">Search<input type="search" id="f-q" data-input="filter" name="q" value="${esc(f.q)}" placeholder="Payee, note, tag, category, amount…" autocomplete="off"></label>
+    </div>
+    <details class="more-filters" ${matchMedia("(min-width: 641px)").matches || [f.account, f.category, f.tag, f.type, f.from, f.to, f.min, f.max, f.uncleared].some(Boolean) ? "open" : ""}><summary>More filters</summary>
+    <div class="filter-grid">
       <label>Account<select data-change="filter" name="account">${accOpts}</select></label>
       <label>Category<select data-change="filter" name="category">${catOpts}</select></label>
       <label>Tag<select data-change="filter" name="tag">${tagOpts}</select></label>
@@ -60,6 +63,8 @@ export function renderTransactions() {
       <label>Min amount<input type="text" inputmode="decimal" data-input="filter" name="min" value="${esc(f.min)}" placeholder="0.00"></label>
       <label>Max amount<input type="text" inputmode="decimal" data-input="filter" name="max" value="${esc(f.max)}" placeholder="any"></label>
       <label class="check"><input type="checkbox" data-change="filter" name="uncleared"${f.uncleared ? " checked" : ""}> Not cleared only</label>
+    </div></details>
+    <div class="filter-grid">
       <button class="btn small" data-act="filter-clear" id="f-clear" ${anyFilter ? "" : "hidden"}>Clear filters</button>
     </div>
   </section>

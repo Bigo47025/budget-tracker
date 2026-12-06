@@ -65,7 +65,7 @@ export function buildSample(todayISO) {
     for (const [cat, count, lo, hi] of spendPlan) {
       const times = Math.max(1, count + between(-1, 1));
       for (let i = 0; i < times; i++) {
-        const day = Math.min(lastDay, between(1, daysInMonth(y, m)));
+        const day = between(1, daysInMonth(y, m));
         if (day > lastDay) continue;
         const onCard = ["c-groc", "c-rest", "c-fuel", "c-hh", "c-cloth", "c-games", "c-gift"].includes(cat) && r() < 0.65;
         const account = cat === "c-coffee" && r() < 0.4 ? "a-cash" : onCard ? "a-cc" : "a-chk";

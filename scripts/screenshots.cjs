@@ -61,6 +61,7 @@ fs.mkdirSync(docs, { recursive: true });
   await p.evaluate(() => { const a = window.__budgetApp; a.state.settings.theme = "dark"; a.commit(); });
   await go("dashboard"); await shot("dark", { clip: { x: 0, y: 0, width: 1240, height: 900 } });
   await p.evaluate(() => { const a = window.__budgetApp; a.state.settings.theme = "light"; a.commit(); });
+  await sleep(500);
 
   // Mobile
   await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });

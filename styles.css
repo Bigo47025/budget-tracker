@@ -48,7 +48,7 @@ main { padding-top: 1.1rem; padding-bottom: 5rem; outline: none; }
 .foot { color: var(--muted); font-size: 0.8rem; text-align: center; padding-bottom: 5rem; }
 
 /* controls */
-.btn { font: inherit; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 0.55rem 0.95rem; border-radius: 10px; cursor: pointer; min-height: 40px; }
+.btn { white-space: nowrap; font: inherit; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 0.55rem 0.95rem; border-radius: 10px; cursor: pointer; min-height: 40px; }
 .btn:hover { background: var(--panel-2); } .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; } .btn.primary:hover { filter: brightness(1.06); background: var(--accent); }
 .btn.danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
@@ -175,7 +175,7 @@ details { margin: 0.6rem 0; } summary { cursor: pointer; font-weight: 600; }
 
 @media (max-width: 860px) {
   .grid2 { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .zero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .brow { grid-template-columns: 1fr 120px; } .brow.head { display: none; } .brow .b-spent { text-align: left; } .brow .b-left { grid-column: 1 / -1; } .brow .b-spent::before { content: "Spent "; color: var(--muted); font-size: 0.8rem; }
+  .brow { grid-template-columns: minmax(0, 1fr) 128px; } .brow > * { min-width: 0; } select.mini { max-width: 100%; } .brow .money-in { max-width: none; width: 100%; } .brow.head { display: none; } .brow .b-spent { text-align: left; } .brow .b-left { grid-column: 1 / -1; } .brow .b-spent::before { content: "Spent "; color: var(--muted); font-size: 0.8rem; }
 }
 @media (max-width: 640px) {
   body { font-size: 14.5px; } .wrap { padding: 0 0.7rem; } h2 { font-size: 1.3rem; }
@@ -192,3 +192,6 @@ details { margin: 0.6rem 0; } summary { cursor: pointer; font-weight: 600; }
 }
 @media print { .top, .foot, #fab, .tabs, .btn { display: none !important; } body { background: #fff; } .card { box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.more-filters { margin: 0.6rem 0 0; } .more-filters > summary { display: none; }
+@media (max-width: 640px) { .more-filters > summary { display: list-item; } .more-filters .filter-grid { margin-top: 0.6rem; } }
