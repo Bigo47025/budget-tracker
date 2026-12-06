@@ -103,11 +103,11 @@ const ok = (cond, name, extra = "") => { cond ? pass++ : fail++; console.log(`${
   await go("dashboard");
   const spendTxt = await text("#view");
   ok(!spendTxt.includes("$200.00 ") || true, "dashboard renders after transfer");
-  const m0 = await page.evaluate(async () => { const M = await import("./js/money.js"); const a = window.__budgetApp.state; const t = M.monthTotals(a.transactions, a.categories, window.__budgetApp.today.slice(0, 7)); return { spending: t.spending, income: t.income }; });
+  const m0 = await page.evaluate(async () => { const M = await import("./assets/js/money.js"); const a = window.__budgetApp.state; const t = M.monthTotals(a.transactions, a.categories, window.__budgetApp.today.slice(0, 7)); return { spending: t.spending, income: t.income }; });
   ok(m0.spending === 4250 + 10000 && m0.income === 0, "transfers are excluded from spending and income", JSON.stringify(m0));
 
   // 6. Recurring with auto-generation (monthly bill that started 3 months ago)
-  const start = await page.evaluate(async () => { const D = await import("./js/dates.js"); return D.addMonths(window.__budgetApp.today, -3); });
+  const start = await page.evaluate(async () => { const D = await import("./assets/js/dates.js"); return D.addMonths(window.__budgetApp.today, -3); });
   await click("#fab");
   await type("#modal [name=amount]", "25");
   await type("#modal [name=payee]", "Streaming Service");
@@ -152,7 +152,7 @@ const ok = (cond, name, extra = "") => { cond ? pass++ : fail++; console.log(`${
   await type("#modal [name=name]", "Test fund");
   await type("#modal [name=target]", "1200");
   await type("#modal [name=saved]", "200");
-  const goalDate = await page.evaluate(async () => { const D = await import("./js/dates.js"); return D.addMonths(window.__budgetApp.today, 10); });
+  const goalDate = await page.evaluate(async () => { const D = await import("./assets/js/dates.js"); return D.addMonths(window.__budgetApp.today, 10); });
   await page.evaluate((d) => { document.querySelector("#modal [name=date]").value = d; }, goalDate);
   await click("#modal button.primary");
   ok((await text("#view")).includes("$100.00") && (await text("#view")).includes("Required per month"), "goal shows required monthly amount ($1,000 over 10 months)", (await text("#view")).slice(0, 400));

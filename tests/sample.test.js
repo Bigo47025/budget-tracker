@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildSample } from "../js/sample.js";
-import { normalizeState, emptyState } from "../js/store.js";
-import * as M from "../js/money.js";
+import { buildSample } from "../assets/js/sample.js";
+import { normalizeState, emptyState } from "../assets/js/store.js";
+import * as M from "../assets/js/money.js";
 
 const TODAY = "2026-12-06";
 const s = buildSample(TODAY);

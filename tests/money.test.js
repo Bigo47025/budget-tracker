@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import * as M from "../js/money.js";
+import * as M from "../assets/js/money.js";
 
 const cats = [
   { id: "inc", name: "Paycheck", type: "income", parentId: null },

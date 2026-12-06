@@ -1,11 +1,11 @@
 // Offline support: cache the app shell on first visit, then serve it from the cache.
 // It only ever caches files from this site; no data or network calls are involved.
-const VERSION = "budget-tracker-v1";
+const VERSION = "budget-tracker-v2";
 const SHELL = [
-  "./", "index.html", "styles.css", "manifest.webmanifest", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png",
-  "js/theme.js", "js/app.js", "js/core.js", "js/ui.js", "js/store.js", "js/money.js", "js/dates.js", "js/dates-ui.js", "js/csv.js", "js/charts.js", "js/sample.js",
-  "js/view-dashboard.js", "js/view-transactions.js", "js/view-budget.js", "js/view-bills.js", "js/view-goals.js", "js/view-debt.js",
-  "js/view-reports.js", "js/view-accounts.js", "js/view-settings.js", "js/view-import.js"
+  "./", "index.html", "assets/css/styles.css", "manifest.webmanifest", "assets/img/icon.svg", "assets/img/icon-192.png", "assets/img/icon-512.png",
+  "assets/js/theme.js", "assets/js/app.js", "assets/js/core.js", "assets/js/ui.js", "assets/js/store.js", "assets/js/money.js", "assets/js/dates.js", "assets/js/dates-ui.js", "assets/js/csv.js", "assets/js/charts.js", "assets/js/sample.js",
+  "assets/js/view-dashboard.js", "assets/js/view-transactions.js", "assets/js/view-budget.js", "assets/js/view-bills.js", "assets/js/view-goals.js", "assets/js/view-debt.js",
+  "assets/js/view-reports.js", "assets/js/view-accounts.js", "assets/js/view-settings.js", "assets/js/view-import.js"
 ];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {

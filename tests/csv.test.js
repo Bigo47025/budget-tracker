@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import * as C from "../js/csv.js";
+import * as C from "../assets/js/csv.js";
 
 test("parseCSV: quotes, commas, doubled quotes, embedded newline, BOM, CRLF", () => {
   const text = '\uFEFFDate,Description,Amount\r\n2026-03-01,"Coffee, large",-4.50\r\n2026-03-02,"He said ""hi""\nthere",10\r\n\r\n';

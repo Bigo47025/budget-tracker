@@ -2,7 +2,7 @@
 const puppeteer = require("puppeteer-core");
 const path = require("path"), fs = require("fs");
 const base = (process.argv[2] || "http://127.0.0.1:8830/").replace(/\/?$/, "/");
-const docs = path.resolve(__dirname, "../docs");
+const docs = path.resolve(__dirname, "../docs/screenshots");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(docs, { recursive: true });
 
