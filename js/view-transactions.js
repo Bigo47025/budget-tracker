@@ -60,7 +60,7 @@ export function renderTransactions() {
       <label>Min amount<input type="text" inputmode="decimal" data-input="filter" name="min" value="${esc(f.min)}" placeholder="0.00"></label>
       <label>Max amount<input type="text" inputmode="decimal" data-input="filter" name="max" value="${esc(f.max)}" placeholder="any"></label>
       <label class="check"><input type="checkbox" data-change="filter" name="uncleared"${f.uncleared ? " checked" : ""}> Not cleared only</label>
-      ${anyFilter ? `<button class="btn small" data-act="filter-clear">Clear filters</button>` : ""}
+      <button class="btn small" data-act="filter-clear" id="f-clear" ${anyFilter ? "" : "hidden"}>Clear filters</button>
     </div>
   </section>
   <section id="txn-results">${txnResults()}</section>`;
@@ -97,7 +97,13 @@ function row(t) {
 
 export function refreshTxnList() { const el = $("#txn-results"); if (el) el.innerHTML = txnResults(); }
 
-inputs.filter = (el) => { app.filters[el.name] = el.value; app.limit = 100; refreshTxnList(); };
+inputs.filter = (el) => {
+  app.filters[el.name] = el.value;
+  app.limit = 100;
+  refreshTxnList();
+  const clear = $("#f-clear");
+  if (clear) clear.hidden = !Object.values(app.filters).some((v) => v);
+};
 changes.filter = (el) => {
   app.filters[el.name] = el.type === "checkbox" ? el.checked : el.value;
   app.limit = 100;

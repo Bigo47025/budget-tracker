@@ -22,6 +22,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; min-height: 100vh; }
 body.locked > :not(#lock):not(script) { display: none !important; }
 h1, h2, h3, h4 { margin: 0 0 0.5rem; line-height: 1.2; letter-spacing: -0.01em; }
+h4 { margin-top: 0.9rem; }
 h2 { font-size: 1.5rem; } h3 { font-size: 1.05rem; } h4 { font-size: 0.95rem; }
 p { margin: 0 0 0.7rem; }
 a { color: var(--accent); }

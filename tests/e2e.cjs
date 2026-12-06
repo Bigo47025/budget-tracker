@@ -211,7 +211,29 @@ const ok = (cond, name, extra = "") => { cond ? pass++ : fail++; console.log(`${
   await sleep(250);
   const found = await text("#txn-results");
   ok(found.includes("Maple Market") && !found.includes("Big Box Store"), "search narrows the list");
-  await page.evaluate(() => document.querySelector('[data-act="filter-clear"]') && document.querySelector('[data-act="filter-clear"]').click());
+  await click("#f-clear");
+  ok((await text("#txn-results")).includes("Big Box Store"), "Clear filters restores the full list");
+
+  // 11b. Edit, delete + undo, edit a transfer
+  const rowFor = (needle) => page.evaluateHandle((n) => [...document.querySelectorAll("tr[data-act=txn-edit]")].find((r) => r.innerText.includes(n)), needle);
+  await go("transactions");
+  await (await rowFor("Maple Market")).click(); await sleep(250);
+  await type("#modal [name=amount]", "50");
+  await click("#modal button.primary");
+  ok((await state()).transactions.find((t) => t.payee === "Maple Market" && !t.recurringId && t.amount === -5000), "editing a transaction changes its amount");
+  await go("transactions");
+  const countBefore = (await state()).transactions.length;
+  await (await rowFor("Maple Market")).click(); await sleep(250);
+  await click("#modal [data-act=txn-delete]");
+  ok((await state()).transactions.length === countBefore - 1, "delete removes the transaction");
+  await click(".toast:last-child .link");
+  ok((await state()).transactions.length === countBefore, "Undo brings the deleted transaction back");
+  await go("transactions");
+  await (await rowFor("Transfer to")).click(); await sleep(250);
+  await type("#modal [name=amount]", "250");
+  await click("#modal button.primary");
+  const xfers = (await state()).transactions.filter((t) => t.transferId && !t.recurringId);
+  ok(xfers.length === 2 && xfers.every((t) => Math.abs(t.amount) === 25000), "editing a transfer updates both sides and keeps exactly two", JSON.stringify(xfers.map((t) => t.amount)));
 
   // 12. Backup JSON round trip + restore
   const backupPath = path.join(os.tmpdir(), "bt-backup.json");

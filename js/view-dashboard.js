@@ -51,7 +51,9 @@ export function renderDashboard() {
   const top = spendItems.slice(0, 7).map(([id, v], i) => ({ label: id === "none" ? "Uncategorized" : catLabel(id), value: v, color: PALETTE[i] }));
   const rest = spendItems.slice(7).reduce((t, [, v]) => t + v, 0);
   if (rest > 0) top.push({ label: "Other", value: rest, color: PALETTE[10] });
-  const nwSeries = M.netWorthSeries(s.accounts, s.transactions, 12, today);
+  const earliest = [...s.accounts.map((a) => a.openingDate).filter(Boolean), ...s.transactions.map((t) => t.date)].reduce((m, d) => (d < m ? d : m), today);
+  let nwSeries = M.netWorthSeries(s.accounts, s.transactions, 12, today).filter((p) => p.key >= monthKey(earliest));
+  if (nwSeries.length < 2) nwSeries = M.netWorthSeries(s.accounts, s.transactions, 2, today);
   const nwChart = lineChart([{ name: "Net worth", color: "var(--accent)", points: nwSeries.map((p) => ({ label: monthLabel(p.key), value: p.net })) }], { fmt, currency: s.settings.currency });
   const fc = M.forecast({ accounts: s.accounts, txns: s.transactions, rules: s.recurring, todayISO: today, days: app.forecastDays, everyday: s.settings.forecastEveryday });
   const fcChart = lineChart([{ name: "Projected cash", color: "var(--accent2)", points: fc.series.map((p, i) => ({ label: i === 0 ? "Today" : dayLabel(p.date).replace(/, \d{4}/, ""), value: p.balance })) }],
