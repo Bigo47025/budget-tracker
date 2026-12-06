@@ -83,7 +83,7 @@ export function lineChart(lines, { fmt, currency = "$", height = 220, area = tru
   }
   if (lo < 0 && hi > 0) out += `<line x1="${pl}" x2="${W - pr}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" class="zero"/>`;
   const labels = lines.reduce((a, l) => (l.points.length > a.length ? l.points : a), []);
-  labels.forEach((p, i) => { if (i % xEvery === 0 || i === labels.length - 1) out += `<text x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="ax">${esc(p.label)}</text>`; });
+  labels.forEach((p, i) => { if (i % xEvery === 0 || i === labels.length - 1) out += `<text x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 && labels.length > 3 ? "start" : i === labels.length - 1 && labels.length > 3 ? "end" : "middle"}" class="ax">${esc(p.label)}</text>`; });
   lines.forEach((l) => {
     const pts = l.points.map((p, i) => `${X(i).toFixed(1)},${Y(p.value).toFixed(1)}`);
     if (!pts.length) return;

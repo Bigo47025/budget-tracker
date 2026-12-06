@@ -107,6 +107,7 @@ export function buildSample(todayISO) {
     { id: "d-cc", name: "Sample Rewards Card", accountId: "a-cc", balance: 0, apr: 22.9, minPayment: 4500 },
     { id: "d-auto", name: "Sample Auto Loan", balance: 840000, apr: 6.9, minPayment: 26000 },
     { id: "d-stu", name: "Sample Student Loan", balance: 1400000, apr: 5.1, minPayment: 15000 },
+    { id: "d-phone", name: "Sample Phone Payment Plan", balance: 65000, apr: 0, minPayment: 5500 },
     { id: "d-store", name: "Sample Furniture Store Card", balance: 90000, apr: 26.99, minPayment: 3500 }
   ];
   s.debtExtra = 20000;

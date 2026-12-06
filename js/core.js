@@ -20,18 +20,26 @@ export const fmt = (cents, opts) => formatMoney(cents, app.state.settings.curren
 export const money = (cents) => formatMoney(cents, app.state.settings.currency);
 
 let timer = null;
+async function flush() {
+  timer = null;
+  const ok = await saveState(app.state);
+  app.saveStatus = ok ? "Saved on this device" : "Could not save: browser storage is blocked";
+  const el = document.getElementById("save-status");
+  if (el) el.textContent = app.saveStatus;
+}
 export function save() {
   clearTimeout(timer);
-  timer = setTimeout(async () => {
-    const ok = await saveState(app.state);
-    app.saveStatus = ok ? "Saved on this device" : "Could not save: browser storage is blocked";
-    const el = document.getElementById("save-status");
-    if (el) el.textContent = app.saveStatus;
-  }, 200);
+  timer = setTimeout(flush, 80);
 }
+// Write immediately if the tab is being hidden or closed with a save still waiting.
+const flushNow = () => { if (timer && app.state) { clearTimeout(timer); flush(); } };
+addEventListener("pagehide", flushNow);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushNow(); });
 export function commit() { save(); app.render(); }
 
 /** Keep a copy so the next toast can offer Undo. */
+app.commit = commit;
+
 export const snapshot = () => structuredClone(app.state);
 export function restore(snap) { app.state = snap; commit(); }
 

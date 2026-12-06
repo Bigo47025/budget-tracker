@@ -1,0 +1,8 @@
+Transaction Date,Post Date,Description,Category,Type,Amount,Memo
+03/02/2026,03/03/2026,MAPLE MARKET #204,Groceries,Sale,-64.18,
+03/04/2026,03/05/2026,"SUNNY SIDE CAFE, DOWNTOWN",Restaurants,Sale,-18.40,Lunch
+03/05/2026,03/05/2026,ACME WIDGETS PAYROLL,Paycheck,Payment,1780.00,
+03/09/2026,03/10/2026,PINE RIDGE FUEL,Fuel,Sale,-41.25,
+03/09/2026,03/10/2026,PINE RIDGE FUEL,Fuel,Sale,-41.25,second fill-up same day
+03/12/2026,03/13/2026,not a date row,Misc,Sale,abc,
+13/03/2026,03/14/2026,STREAMBOX,Streaming & apps,Sale,-15.99,

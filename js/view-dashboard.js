@@ -46,7 +46,7 @@ export function renderDashboard() {
   const months = monthRange(shiftMonthKey(key, -5), key);
   const monthData = months.map((k) => M.monthTotals(s.transactions, s.categories, k));
   const barsHtml = bars(monthData.map((m) => ({ label: monthLabel(m.key), values: [m.income, m.spending] })),
-    [{ name: "Income", color: "var(--good)" }, { name: "Spending", color: "var(--accent)" }], { fmt, currency: s.settings.currency });
+    [{ name: "Income", color: "var(--good)" }, { name: "Spending", color: "var(--accent2)" }], { fmt, currency: s.settings.currency });
   const spendItems = [...cur.spendTop.entries()].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
   const top = spendItems.slice(0, 7).map(([id, v], i) => ({ label: id === "none" ? "Uncategorized" : catLabel(id), value: v, color: PALETTE[i] }));
   const rest = spendItems.slice(7).reduce((t, [, v]) => t + v, 0);
@@ -54,7 +54,7 @@ export function renderDashboard() {
   const nwSeries = M.netWorthSeries(s.accounts, s.transactions, 12, today);
   const nwChart = lineChart([{ name: "Net worth", color: "var(--accent)", points: nwSeries.map((p) => ({ label: monthLabel(p.key), value: p.net })) }], { fmt, currency: s.settings.currency });
   const fc = M.forecast({ accounts: s.accounts, txns: s.transactions, rules: s.recurring, todayISO: today, days: app.forecastDays, everyday: s.settings.forecastEveryday });
-  const fcChart = lineChart([{ name: "Projected cash", color: "var(--accent2)", points: fc.series.map((p, i) => ({ label: i === 0 ? "Today" : dayLabel(p.date), value: p.balance })) }],
+  const fcChart = lineChart([{ name: "Projected cash", color: "var(--accent2)", points: fc.series.map((p, i) => ({ label: i === 0 ? "Today" : dayLabel(p.date).replace(/, \d{4}/, ""), value: p.balance })) }],
     { fmt, currency: s.settings.currency, xEvery: Math.ceil(fc.series.length / 6) });
 
   const goals = s.goals.slice(0, 3).map((g) => {
