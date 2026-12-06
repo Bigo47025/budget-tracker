@@ -26,7 +26,7 @@ h4 { margin-top: 0.9rem; }
 h2 { font-size: 1.5rem; } h3 { font-size: 1.05rem; } h4 { font-size: 0.95rem; }
 p { margin: 0 0 0.7rem; }
 a { color: var(--accent); }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; background: var(--panel); padding: 0.4rem 0.7rem; z-index: 50; }
 .muted { color: var(--muted); } .small { font-size: 0.84rem; } .center { text-align: center; } .grow { flex: 1; }
 .pos { color: var(--good); } .neg { color: var(--bad); } .badc { color: var(--bad); } .warnc { color: var(--warn); } .ok { color: var(--good); }
@@ -178,14 +178,14 @@ details { margin: 0.6rem 0; } summary { cursor: pointer; font-weight: 600; }
   .brow { grid-template-columns: minmax(0, 1fr) 128px; } .brow > * { min-width: 0; } select.mini { max-width: 100%; } .brow .money-in { max-width: none; width: 100%; } .brow.head { display: none; } .brow .b-spent { text-align: left; } .brow .b-left { grid-column: 1 / -1; } .brow .b-spent::before { content: "Spent "; color: var(--muted); font-size: 0.8rem; }
 }
 @media (max-width: 640px) {
-  body { font-size: 14.5px; } .wrap { padding: 0 0.7rem; } h2 { font-size: 1.3rem; }
+  body { font-size: 14.5px; } .container { padding: 0 0.7rem; } h2 { font-size: 1.3rem; }
   .kpis.three { grid-template-columns: 1fr; } .k-value { font-size: 1.35rem; } .donut-wrap { grid-template-columns: 1fr; justify-items: center; } .legend { width: 100%; }
   .form-grid, .repeat-opts { grid-template-columns: 1fr; } .split-row { grid-template-columns: 1fr 1fr; } .split-row select { grid-column: 1 / -1; } .filter-grid .wide2 { grid-column: 1 / -1; }
   table.txns thead { display: none; } table.txns, table.txns tbody { display: block; }
   table.txns tr { display: grid; grid-template-columns: 1fr auto; gap: 0 0.6rem; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--line); }
   table.txns td { border: 0; padding: 0; } table.txns td.date { grid-column: 1; font-size: 0.76rem; } table.txns td.payee { grid-column: 1; grid-row: 2; font-weight: 600; } table.txns td.amt { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
   table.txns td.cell-cat { grid-column: 1; grid-row: 3; font-size: 0.8rem; color: var(--muted); } table.txns td.acct { display: none; }
-  .tabs { position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom)); z-index: 30; } nav.wrap { padding: 0; } .tabs a { padding: 0.5rem 0.75rem; }
+  .tabs { position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom)); z-index: 30; } nav.container { padding: 0; } .tabs a { padding: 0.5rem 0.75rem; }
   #toasts { bottom: 4.6rem; } .day { min-height: 48px; } .day small { display: none; } .modal-actions.row { flex-wrap: wrap; gap: 0.6rem; }
   dialog { width: 100vw; max-height: 100dvh; border-radius: 16px 16px 0 0; margin-bottom: 0; margin-top: auto; }
   .bills-grid .card { padding: 0.8rem; }
@@ -195,3 +195,4 @@ details { margin: 0.6rem 0; } summary { cursor: pointer; font-weight: 600; }
 
 .more-filters { margin: 0.6rem 0 0; } .more-filters > summary { display: none; }
 @media (max-width: 640px) { .more-filters > summary { display: list-item; } .more-filters .filter-grid { margin-top: 0.6rem; } }
+.hero .row { margin: 1rem 0 0.8rem; }
