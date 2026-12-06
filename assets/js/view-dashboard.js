@@ -15,7 +15,13 @@ export function welcome() {
       <button class="btn" data-act="restore-open">Restore a backup</button>
     </div>
     <p class="muted small">The sample data is invented (made-up people, shops and amounts) so you can explore every screen first. You can clear it with one click.</p>
-  </section>`;
+  </section>
+  <ul class="intro-grid" aria-label="What is inside">
+    <li><strong>Budget</strong><span>Give every category a monthly amount and watch what is left as you spend.</span></li>
+    <li><strong>Bills</strong><span>Bills and paychecks by month, plus everything coming up in the next 45 days.</span></li>
+    <li><strong>Goals and debt</strong><span>Savings goals with progress, and a payoff planner that compares ways to clear your debts.</span></li>
+    <li><strong>Reports</strong><span>Spending by category and income versus spending, month by month.</span></li>
+  </ul>`;
 }
 
 export function renderDashboard() {

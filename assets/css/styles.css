@@ -1,6 +1,6 @@
 :root {
   --bg: #f4f6fb; --panel: #ffffff; --panel-2: #f0f3f9; --line: #dfe5ef; --ink: #0f172a; --muted: #5b6678; --muted-line: #94a3b8;
-  --accent: #0d9488; --accent-ink: #ffffff; --accent2: #6366f1; --good: #16a34a; --warn: #b45309; --bad: #dc2626;
+  --accent: #0f766e; --accent-ink: #ffffff; --accent2: #6366f1; --good: #16a34a; --warn: #b45309; --bad: #dc2626;
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 18px rgba(15, 23, 42, 0.05);
   --radius: 14px; color-scheme: light;
 }
@@ -196,3 +196,11 @@ details { margin: 0.6rem 0; } summary { cursor: pointer; font-weight: 600; }
 .more-filters { margin: 0.6rem 0 0; } .more-filters > summary { display: none; }
 @media (max-width: 640px) { .more-filters > summary { display: list-item; } .more-filters .filter-grid { margin-top: 0.6rem; } }
 .hero .row { margin: 1rem 0 0.8rem; }
+
+/* Breathing room under the sticky header (.container's padding reset the main padding) */
+main.container { padding-top: 1.5rem; }
+/* Welcome screen: what is inside, before any data exists */
+.intro-grid { list-style: none; padding: 0; margin: 1rem 0 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+.intro-grid li { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; }
+.intro-grid strong { display: block; font-size: 1rem; margin-bottom: 0.25rem; }
+.intro-grid span { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
