@@ -1,0 +1,12 @@
+{
+  "name": "budget-tracker",
+  "version": "1.0.0",
+  "description": "Free personal budget tracker that runs entirely in your browser. No account, no server.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8080"
+  }
+}
